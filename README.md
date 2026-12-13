@@ -58,7 +58,8 @@ The command continues after a file error. Long table reports repeat the header a
 | `ungated` | At least one path reaches the task without a human task. Follow the IDs in the last column. |
 | `gated` | The task is reachable and every path to it crosses a human task. Different paths can cross different human tasks. |
 | `unreachable` | No start event leads to this task, even through human steps. Check the diagram's connections. |
-| `no verdict` | The file could not be read or lies outside the supported subset. No partial graph is analyzed. |
+| `no automated tasks` | The file was analyzed and contains no automated tasks of the supported types. JSON reports an empty task list. |
+| `no verdict` | The file could not be read or lies outside the supported subset. The `SHORTEST BYPASS` column shows the error message. No partial graph is analyzed. |
 
 **A human step does not prove approval.** The check detects the presence of a human task anywhere earlier on the path. It cannot tell who completed it, whether a reviewer had authority, or whether an approval covered a later action.
 
