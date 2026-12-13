@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             targetNamespace="https://example.org/library">
+  <process id="HoldNotice">
+    <startEvent id="Request"/>
+    <userTask id="CheckAddress"/>
+    <sendTask id="SendNotice"/>
+    <endEvent id="Done"/>
+    <sequenceFlow id="A" sourceRef="Request" targetRef="CheckAddress"/>
+    <sequenceFlow id="B" sourceRef="CheckAddress" targetRef="SendNotice"/>
+    <sequenceFlow id="C" sourceRef="SendNotice" targetRef="Done"/>
+  </process>
+</definitions>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             targetNamespace="https://example.org/library">
+  <process id="BookPickup">
+    <startEvent id="Return"/>
+    <exclusiveGateway id="Route" default="Desk"/>
+    <manualTask id="Inspect"/>
+    <serviceTask id="Reshelve"/>
+    <userTask id="Confirm"/>
+    <sendTask id="Notify"/>
+    <endEvent id="Done"/>
+    <sequenceFlow id="Arrive" sourceRef="Return" targetRef="Route"/>
+    <sequenceFlow id="Desk" sourceRef="Route" targetRef="Inspect"/>
+    <sequenceFlow id="Routine" sourceRef="Route" targetRef="Reshelve">
+      <conditionExpression>returnIsRoutine</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Checked" sourceRef="Inspect" targetRef="Reshelve"/>
+    <sequenceFlow id="Stored" sourceRef="Reshelve" targetRef="Confirm"/>
+    <sequenceFlow id="Confirmed" sourceRef="Confirm" targetRef="Notify"/>
+    <sequenceFlow id="Sent" sourceRef="Notify" targetRef="Done"/>
+  </process>
+</definitions>
