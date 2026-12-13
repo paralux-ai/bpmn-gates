@@ -2,6 +2,18 @@
 
 **Which automated tasks can run before a person gets involved?** Give `gates` a BPMN diagram. For each automated task, it checks every route from a start event. If any route skips all human tasks, it prints a shortest bypass using the diagram's element IDs.
 
+## When to use it
+
+Use `gates` when reviewing a workflow change that could let automation act before a person sees the request. A reviewer following the usual route through a diagram can easily miss a shortcut through an exception branch.
+
+Suppose your team requires a person to review every refund before the payment service issues it. Someone adds a fast path for small refunds. Run `gates` on the proposed BPMN file and look for the task that issues the refund.
+
+- If the report shows `Request -> SmallRefund -> IssueRefund` as **ungated**, use those IDs to locate the shortcut and check whether its conditions allow a refund to skip review.
+- If it shows **gated**, verify that the earlier human step is actually a refund review. A person entering the request also counts as a human step.
+- If it shows **unreachable** or **no verdict**, check the connections or unsupported elements before drawing a conclusion.
+
+Run it locally during design or in CI on each diagram change. If your process intentionally allows some automation before human review, use the JSON report to check the specific tasks that require review. The command's exit status covers all automated tasks.
+
 ## Try it
 
 Build from the repository root with Go 1.23 or later. The command uses the Go standard library and reads local files.
